@@ -1,50 +1,100 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="560" viewBox="0 0 960 560" role="img" aria-label="Certificate GHCA-001-RICARDOMESTRE7">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-label="Certificate GHCA-001-RICARDOMESTRE7">
   <defs>
     <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0d1117"/>
-      <stop offset="100%" stop-color="#161b22"/>
+      <stop offset="0%" stop-color="#0b1322"/>
+      <stop offset="55%" stop-color="#111d33"/>
+      <stop offset="100%" stop-color="#0b1322"/>
     </linearGradient>
-    <linearGradient id="accentGrad" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#58a6ff"/>
-      <stop offset="100%" stop-color="#bc8cff"/>
+    <linearGradient id="cyanCard" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#12304a"/>
+      <stop offset="100%" stop-color="#0f2338"/>
     </linearGradient>
+    <linearGradient id="greenCard" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#113832"/>
+      <stop offset="100%" stop-color="#0e2625"/>
+    </linearGradient>
+    <linearGradient id="amberCard" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3a2915"/>
+      <stop offset="100%" stop-color="#261c12"/>
+    </linearGradient>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#1e2d47" stroke-width="0.6" opacity="0.4"/>
+    </pattern>
   </defs>
 
-  <rect width="960" height="560" rx="18" fill="url(#bgGrad)"/>
-  <rect x="18" y="18" width="924" height="524" rx="14" fill="none" stroke="url(#accentGrad)" stroke-width="2"/>
-  <rect x="30" y="30" width="900" height="500" rx="10" fill="none" stroke="#30363d" stroke-width="1"/>
+  <rect width="1200" height="675" fill="url(#bgGrad)"/>
+  <rect width="1200" height="675" fill="url(#grid)"/>
 
-  <text x="60" y="82" fill="#8b949e" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" font-weight="600" letter-spacing="2">OPEN GITHUB COMMITS AUDIT REGISTRY · SINCE 2008-04-10</text>
-  <text x="60" y="128" fill="#e6edf3" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="32" font-weight="700">Certificate of Verified Audit</text>
+  <!-- Outer technical frame -->
+  <rect x="24" y="24" width="1152" height="602" rx="14" fill="none" stroke="#2c4163" stroke-width="1.5"/>
+  <path d="M24 54 L24 24 L54 24 M1146 24 L1176 24 L1176 54 M24 596 L24 626 L54 626 M1146 626 L1176 626 L1176 596" fill="none" stroke="#58a6ff" stroke-width="2"/>
 
-  <rect x="690" y="64" width="210" height="34" rx="17" fill="#0d1117" stroke="#bc8cff" stroke-width="1.5"/>
-  <text x="795" y="86" text-anchor="middle" fill="#bc8cff" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="700">ATTESTED_HYBRID</text>
+  <!-- Top-left Git branch medallion -->
+  <circle cx="88" cy="80" r="28" fill="#182740" stroke="#6b85ab" stroke-width="2"/>
+  <circle cx="88" cy="80" r="22" fill="none" stroke="#395278" stroke-width="1"/>
+  <circle cx="81" cy="70" r="3.8" fill="#e6edf3"/>
+  <circle cx="81" cy="91" r="3.8" fill="#e6edf3"/>
+  <circle cx="96" cy="76" r="3.8" fill="#38bdf8"/>
+  <path d="M81 74 L81 87 M81 83 C88 83 96 81 96 80" fill="none" stroke="#e6edf3" stroke-width="2.2" stroke-linecap="round"/>
 
-  <text x="60" y="176" fill="#8b949e" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="15">Issued to GitHub Developer</text>
-  <text x="60" y="216" fill="#58a6ff" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="34" font-weight="700">@ricardomestre7</text>
-  <text x="60" y="248" fill="#8b949e" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14">Submission #001 · Audit Window: 2008-04-10 to 2026-12-27 (UTC)</text>
+  <!-- Header -->
+  <text x="132" y="76" fill="#ffffff" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="27" font-weight="800" letter-spacing="0.5">OPEN GITHUB COMMITS AUDIT REGISTRY</text>
+  <text x="132" y="102" fill="#9fb0c8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" font-weight="600" letter-spacing="1.2">OFFICIAL VERIFICATION CERTIFICATE · RECORD #001</text>
 
-  <line x1="60" y1="274" x2="900" y2="274" stroke="#30363d" stroke-width="1"/>
+  <!-- Tier pill -->
+  <rect x="862" y="54" width="280" height="34" rx="17" fill="rgba(52,211,153,0.12)" stroke="#34d399" stroke-width="1.5"/>
+  <text x="1002" y="76" text-anchor="middle" fill="#34d399" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="0.6">ATTESTED_HYBRID · AUDIT VERIFIED</text>
 
-  <rect x="60" y="298" width="195" height="96" rx="10" fill="#0d1117" stroke="#30363d"/>
-  <text x="78" y="328" fill="#8b949e" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="600">NON-MERGE COMMITS</text>
-  <text x="78" y="368" fill="#e6edf3" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="28" font-weight="700">10,522</text>
+  <!-- Issuer / Period / Rules metadata -->
+  <text x="60" y="148" fill="#cbd5e1" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" font-weight="600">ISSUED TO: <tspan fill="#ffffff" font-size="16">@ricardomestre7</tspan></text>
+  <text x="60" y="172" fill="#9fb0c8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.5" font-weight="600">CERTIFICATE ID: <tspan fill="#e6edf3">GHCA-001-RICARDOMESTRE7</tspan></text>
+  <text x="60" y="195" fill="#9fb0c8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.5" font-weight="600">AUDITED PERIOD: <tspan fill="#e6edf3">2008-04-10 TO 2026-12-27 (UTC)</tspan></text>
+  <text x="60" y="218" fill="#9fb0c8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.5" font-weight="600">RULES ENFORCED: <tspan fill="#e6edf3">0 FORKS · DEDUPLICATED SHA · DEFAULT BRANCH ONLY</tspan></text>
 
-  <rect x="275" y="298" width="195" height="96" rx="10" fill="#0d1117" stroke="#30363d"/>
-  <text x="293" y="328" fill="#8b949e" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="600">TOTAL UNIQUE (W/ MERGES)</text>
-  <text x="293" y="368" fill="#e6edf3" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="28" font-weight="700">11,395</text>
+  <!-- Row 1 Cards -->
+  <rect x="60" y="242" width="345" height="114" rx="10" fill="url(#cyanCard)" stroke="#38bdf8" stroke-width="1.8"/>
+  <text x="82" y="286" fill="#38bdf8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="36" font-weight="800">10,522</text>
+  <text x="82" y="314" fill="#ffffff" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" font-weight="700">UNIQUE COMMITS (NO MERGES)</text>
+  <text x="82" y="336" fill="#9fb0c8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13">Total with merges: 11,395</text>
 
-  <rect x="490" y="298" width="195" height="96" rx="10" fill="#0d1117" stroke="#30363d"/>
-  <text x="508" y="328" fill="#8b949e" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="600">AUTHORED BY OWNER</text>
-  <text x="508" y="368" fill="#e6edf3" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="28" font-weight="700">10,274</text>
+  <rect x="427" y="242" width="345" height="114" rx="10" fill="url(#greenCard)" stroke="#34d399" stroke-width="1.5"/>
+  <text x="449" y="286" fill="#34d399" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="36" font-weight="800">10,274</text>
+  <text x="449" y="314" fill="#ffffff" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" font-weight="700">AUTHORED COMMITS</text>
+  <text x="449" y="336" fill="#9fb0c8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13">By @ricardomestre7</text>
 
-  <rect x="705" y="298" width="195" height="96" rx="10" fill="#0d1117" stroke="#30363d"/>
-  <text x="723" y="328" fill="#8b949e" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="600">PRS MERGED / DAYS</text>
-  <text x="723" y="368" fill="#e6edf3" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="26" font-weight="700">762 / 401d</text>
+  <rect x="794" y="242" width="346" height="114" rx="10" fill="url(#amberCard)" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="816" y="286" fill="#fbbf24" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="36" font-weight="800">1,510</text>
+  <text x="816" y="314" fill="#ffffff" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" font-weight="700">AI CO-AUTHORED COMMITS</text>
+  <text x="816" y="336" fill="#cbd5e1" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5">Claude: 979 · Cursor: 529 · GitHub: 2</text>
 
-  <text x="60" y="438" fill="#8b949e" font-family="Consolas, monospace" font-size="12">Certificate ID : GHCA-001-RICARDOMESTRE7</text>
-  <text x="60" y="460" fill="#8b949e" font-family="Consolas, monospace" font-size="12">Merkle Root    : 7a61eb53b432121e015679f2…</text>
-  <text x="60" y="482" fill="#8b949e" font-family="Consolas, monospace" font-size="12">SHA-256 Proof  : 10b04bd8465bc0d91b5c874b7e353b39…</text>
+  <!-- Row 2 Cards -->
+  <rect x="60" y="372" width="345" height="110" rx="10" fill="#172438" stroke="#2c4163" stroke-width="1.2"/>
+  <text x="82" y="416" fill="#ffffff" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="34" font-weight="800">510</text>
+  <text x="82" y="442" fill="#e6edf3" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.5" font-weight="700">OWNED REPOSITORIES</text>
+  <text x="82" y="463" fill="#9fb0c8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5">0 Forks · 117 Empty Excluded</text>
 
-  <text x="900" y="482" text-anchor="end" fill="#58a6ff" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="600">github.com/ricardomestre7/github-commits-audit</text>
+  <rect x="427" y="372" width="345" height="110" rx="10" fill="#172438" stroke="#2c4163" stroke-width="1.2"/>
+  <text x="449" y="416" fill="#ffffff" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="34" font-weight="800">9,564</text>
+  <text x="449" y="442" fill="#e6edf3" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.5" font-weight="700">2026 YTD COMMITS</text>
+  <text x="449" y="463" fill="#9fb0c8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5">8,805 Non-Merge · 8,731 Authored</text>
+
+  <rect x="794" y="372" width="346" height="110" rx="10" fill="#172438" stroke="#2c4163" stroke-width="1.2"/>
+  <text x="816" y="416" fill="#ffffff" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="34" font-weight="800">762</text>
+  <text x="816" y="442" fill="#e6edf3" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.5" font-weight="700">INTEGRATED PRs</text>
+  <text x="816" y="463" fill="#9fb0c8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5">1,018 Opened · 401 Active Days</text>
+
+  <!-- Merkle Root Proof Box -->
+  <rect x="60" y="502" width="1080" height="96" rx="10" fill="#131e30" stroke="#2c4163" stroke-width="1.2"/>
+  <text x="82" y="528" fill="#9fb0c8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="600">MERKLE ROOT SHA-256:</text>
+  <text x="82" y="556" fill="#ffffff" font-family="Consolas, ui-monospace, monospace" font-size="19" font-weight="700">7a61eb53b432121e015679f276f9ea75a3c5167aac48df4f985d77865313ee24</text>
+  <text x="82" y="582" fill="#9fb0c8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="600">STANDARD: MIT OPEN SOURCE · VERIFIED CRYPTOGRAPHIC PROOF (10b04bd8465bc0d9)</text>
+
+  <!-- Right Seal -->
+  <rect x="970" y="522" width="148" height="56" rx="8" fill="#182740" stroke="#3c547a" stroke-width="1"/>
+  <text x="1044" y="546" text-anchor="middle" fill="#cbd5e1" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="700">GHCA AUDITED</text>
+  <text x="1044" y="565" text-anchor="middle" fill="#9fb0c8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" font-weight="600">2008–2026</text>
+
+  <!-- Footer -->
+  <text x="26" y="655" fill="#9fb0c8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="600">AUDIT STANDARD v1.0.0</text>
+  <text x="1174" y="655" text-anchor="end" fill="#e6edf3" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" font-weight="700">github.com/ricardomestre7/github-commits-audit</text>
 </svg>
