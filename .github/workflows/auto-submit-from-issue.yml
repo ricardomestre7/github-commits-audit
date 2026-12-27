@@ -1,0 +1,85 @@
+name: Auto-Audit & Certificate from Issue
+
+on:
+  issues:
+    types: [opened, labeled]
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+jobs:
+  auto-audit:
+    if: contains(github.event.issue.labels.*.name, 'audit-submission')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Determine target username and next submission number
+        id: meta
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
+        run: |
+          node -e '
+            const fs = require("node:fs");
+            const body = process.env.ISSUE_BODY || "";
+            const m = body.match(/GitHub Username[\r\n]+([^\r\n]+)/i);
+            let user = (m ? m[1] : "").trim().replace(/^@/, "");
+            if (!user || user === "_No response_") user = process.env.ISSUE_AUTHOR;
+            if (!/^[a-zA-Z0-9-]+$/.test(user)) {
+              console.error("Invalid GitHub username:", user);
+              process.exit(1);
+            }
+            const dirs = fs.readdirSync("submissions").filter(d => /^\d{3}-/.test(d));
+            const maxNum = dirs.reduce((acc, d) => Math.max(acc, parseInt(d.slice(0, 3), 10)), 0);
+            const nextNum = String(maxNum + 1).padStart(3, "0");
+            const outDir = `submissions/${nextNum}-${user}`;
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, `target_user=${user}\nsubmission_id=${nextNum}-${user}\nout_dir=${outDir}\n`);
+          '
+
+      - name: Run public audit for target user
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          node scripts/audit_commits.mjs \
+            --user "${{ steps.meta.outputs.target_user }}" \
+            --since "2008-04-10T00:00:00Z" \
+            --public-only \
+            --out-dir "${{ steps.meta.outputs.out_dir }}"
+          node scripts/validate_manifest.mjs
+          node scripts/generate_certificate.mjs
+          node scripts/build_registry.mjs
+
+      - name: Create Pull Request with manifest and certificate
+        id: pr
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          BRANCH="submission/${{ steps.meta.outputs.submission_id }}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$BRANCH"
+          git add "${{ steps.meta.outputs.out_dir }}" docs/
+          git commit -m "feat(registry): add submission ${{ steps.meta.outputs.submission_id }}"
+          git push origin "$BRANCH"
+          PR_URL=$(gh pr create \
+            --base main \
+            --head "$BRANCH" \
+            --title "Registry Submission: ${{ steps.meta.outputs.submission_id }}" \
+            --body "Automated public audit & certificate for @${{ steps.meta.outputs.target_user }} (requested in #${{ github.event.issue.number }}).")
+          echo "pr_url=$PR_URL" >> "$GITHUB_OUTPUT"
+
+      - name: Comment on Issue with PR and Certificate link
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh issue comment "${{ github.event.issue.number }}" --body "Automated audit completed for **@${{ steps.meta.outputs.target_user }}**!
+          - Pull Request: ${{ steps.pr.outputs.pr_url }}
+          - Submission ID: \`${{ steps.meta.outputs.submission_id }}\`
+          - Certificate generated: \`${{ steps.meta.outputs.out_dir }}/certificate.svg\`"

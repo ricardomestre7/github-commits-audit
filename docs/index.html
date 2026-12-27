@@ -127,6 +127,7 @@
             <th>PRs Merged</th>
             <th>Active Days</th>
             <th>Merkle Root</th>
+            <th>Certificate</th>
           </tr>
         </thead>
         <tbody id="registry-body"></tbody>
@@ -168,6 +169,7 @@
                   <td>${s.pull_requests.merged_in_period.toLocaleString('en-US')}</td>
                   <td>${s.commits.active_utc_days}</td>
                   <td><code>${merkle}…</code></td>
+                  <td>${s.certificate_url ? `<a href="${s.certificate_url}" target="_blank" rel="noopener" style="color:var(--green);font-weight:600;text-decoration:none">View SVG</a>` : '-'}</td>
                 </tr>
               `;
             })

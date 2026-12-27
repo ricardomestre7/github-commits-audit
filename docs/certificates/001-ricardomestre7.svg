@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="560" viewBox="0 0 960 560" role="img" aria-label="Certificate GHCA-001-RICARDOMESTRE7">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0d1117"/>
+      <stop offset="100%" stop-color="#161b22"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#58a6ff"/>
+      <stop offset="100%" stop-color="#bc8cff"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="960" height="560" rx="18" fill="url(#bgGrad)"/>
+  <rect x="18" y="18" width="924" height="524" rx="14" fill="none" stroke="url(#accentGrad)" stroke-width="2"/>
+  <rect x="30" y="30" width="900" height="500" rx="10" fill="none" stroke="#30363d" stroke-width="1"/>
+
+  <text x="60" y="82" fill="#8b949e" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" font-weight="600" letter-spacing="2">OPEN GITHUB COMMITS AUDIT REGISTRY · SINCE 2008-04-10</text>
+  <text x="60" y="128" fill="#e6edf3" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="32" font-weight="700">Certificate of Verified Audit</text>
+
+  <rect x="690" y="64" width="210" height="34" rx="17" fill="#0d1117" stroke="#bc8cff" stroke-width="1.5"/>
+  <text x="795" y="86" text-anchor="middle" fill="#bc8cff" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="700">ATTESTED_HYBRID</text>
+
+  <text x="60" y="176" fill="#8b949e" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="15">Issued to GitHub Developer</text>
+  <text x="60" y="216" fill="#58a6ff" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="34" font-weight="700">@ricardomestre7</text>
+  <text x="60" y="248" fill="#8b949e" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14">Submission #001 · Audit Window: 2008-04-10 to 2026-12-27 (UTC)</text>
+
+  <line x1="60" y1="274" x2="900" y2="274" stroke="#30363d" stroke-width="1"/>
+
+  <rect x="60" y="298" width="195" height="96" rx="10" fill="#0d1117" stroke="#30363d"/>
+  <text x="78" y="328" fill="#8b949e" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="600">NON-MERGE COMMITS</text>
+  <text x="78" y="368" fill="#e6edf3" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="28" font-weight="700">10,522</text>
+
+  <rect x="275" y="298" width="195" height="96" rx="10" fill="#0d1117" stroke="#30363d"/>
+  <text x="293" y="328" fill="#8b949e" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="600">TOTAL UNIQUE (W/ MERGES)</text>
+  <text x="293" y="368" fill="#e6edf3" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="28" font-weight="700">11,395</text>
+
+  <rect x="490" y="298" width="195" height="96" rx="10" fill="#0d1117" stroke="#30363d"/>
+  <text x="508" y="328" fill="#8b949e" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="600">AUTHORED BY OWNER</text>
+  <text x="508" y="368" fill="#e6edf3" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="28" font-weight="700">10,274</text>
+
+  <rect x="705" y="298" width="195" height="96" rx="10" fill="#0d1117" stroke="#30363d"/>
+  <text x="723" y="328" fill="#8b949e" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="600">PRS MERGED / DAYS</text>
+  <text x="723" y="368" fill="#e6edf3" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="26" font-weight="700">762 / 401d</text>
+
+  <text x="60" y="438" fill="#8b949e" font-family="Consolas, monospace" font-size="12">Certificate ID : GHCA-001-RICARDOMESTRE7</text>
+  <text x="60" y="460" fill="#8b949e" font-family="Consolas, monospace" font-size="12">Merkle Root    : 7a61eb53b432121e015679f2…</text>
+  <text x="60" y="482" fill="#8b949e" font-family="Consolas, monospace" font-size="12">SHA-256 Proof  : 10b04bd8465bc0d91b5c874b7e353b39…</text>
+
+  <text x="900" y="482" text-anchor="end" fill="#58a6ff" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="600">github.com/ricardomestre7/github-commits-audit</text>
+</svg>

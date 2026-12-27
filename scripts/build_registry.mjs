@@ -4,6 +4,9 @@ import path from 'node:path';
 
 const submissionsDir = path.resolve('submissions');
 const outPath = path.resolve('docs/registry.json');
+const certDir = path.resolve('docs/certificates');
+
+fs.mkdirSync(certDir, { recursive: true });
 
 const entries = fs
   .readdirSync(submissionsDir, { withFileTypes: true })
@@ -12,9 +15,19 @@ const entries = fs
 
 const items = [];
 for (const entry of entries) {
-  const manifestPath = path.join(submissionsDir, entry.name, 'manifest.json');
+  const dir = path.join(submissionsDir, entry.name);
+  const manifestPath = path.join(dir, 'manifest.json');
   if (!fs.existsSync(manifestPath)) continue;
   const data = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+
+  const certSvg = path.join(dir, 'certificate.svg');
+  let certificateUrl = null;
+  if (fs.existsSync(certSvg)) {
+    const destName = `${entry.name}.svg`;
+    fs.copyFileSync(certSvg, path.join(certDir, destName));
+    certificateUrl = `./certificates/${destName}`;
+  }
+
   items.push({
     id: entry.name,
     username: data.username,
@@ -27,6 +40,7 @@ for (const entry of entries) {
     pull_requests: data.pull_requests,
     yearly_breakdown: data.yearly_breakdown,
     integrity: data.integrity,
+    certificate_url: certificateUrl,
   });
 }
 

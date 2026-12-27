@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "reference_epoch": "2008-04-10T00:00:00Z",
-  "updated_at": "2026-12-27T15:57:38.887Z",
+  "updated_at": "2026-12-27T16:00:53.930Z",
   "submissions": [
     {
       "id": "001-ricardomestre7",
@@ -72,7 +72,8 @@
       "integrity": {
         "commit_sha_merkle_root": "7a61eb53b432121e015679f276f9ea75a3c5167aac48df4f985d77865313ee24",
         "anonymized_private_repos": true
-      }
+      },
+      "certificate_url": "./certificates/001-ricardomestre7.svg"
     }
   ]
 }

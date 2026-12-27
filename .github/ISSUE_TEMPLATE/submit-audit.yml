@@ -1,0 +1,18 @@
+name: Submit GitHub Audit (Automated)
+description: Request an automated public audit and receive a verifiable SVG/JSON certificate via PR.
+title: "[Audit Submission] @username"
+labels: ["audit-submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Submit your GitHub username below. Our GitHub Action will automatically audit your **public** repositories since `2008-04-10`, generate your `manifest.json` + SHA-256 certificate, and open a Pull Request.
+        *(For `ATTESTED_HYBRID` including private repositories, run `scripts/audit_commits.mjs --anonymize-private` locally and open a PR directly.)*
+  - type: input
+    id: username
+    attributes:
+      label: GitHub Username
+      description: Exact GitHub login to audit (without @). Leave empty to use your own account.
+      placeholder: ricardomestre7
+    validations:
+      required: false

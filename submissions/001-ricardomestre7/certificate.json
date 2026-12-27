@@ -1,0 +1,22 @@
+{
+  "certificate_id": "GHCA-001-RICARDOMESTRE7",
+  "submission_id": "001-ricardomestre7",
+  "username": "ricardomestre7",
+  "tier": "ATTESTED_HYBRID",
+  "issued_at": "2026-12-27T16:00:53.605Z",
+  "period": {
+    "since": "2008-04-10T00:00:00Z",
+    "until": "2026-12-27T15:55:32.384Z",
+    "reference_note": "Since GitHub public launch (2008-04-10) with annual UTC breakdown"
+  },
+  "metrics": {
+    "non_merge_commits": 10522,
+    "total_unique_including_merges": 11395,
+    "authored_by_owner": 10274,
+    "ai_coauthored_explicit": 1510,
+    "prs_merged": 762,
+    "active_utc_days": 401
+  },
+  "merkle_root": "7a61eb53b432121e015679f276f9ea75a3c5167aac48df4f985d77865313ee24",
+  "sha256_fingerprint": "10b04bd8465bc0d91b5c874b7e353b39517f9ba4ccabd840c43be060b48039f5"
+}
