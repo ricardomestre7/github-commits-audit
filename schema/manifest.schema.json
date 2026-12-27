@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GitHub Commits Audit Manifest",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "username",
+    "tier",
+    "generated_at",
+    "timezone",
+    "period",
+    "repositories",
+    "commits",
+    "pull_requests",
+    "yearly_breakdown",
+    "integrity"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0.0" },
+    "username": { "type": "string", "minLength": 1 },
+    "tier": {
+      "type": "string",
+      "enum": ["VERIFIED_PUBLIC", "ATTESTED_HYBRID"]
+    },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "timezone": { "type": "string" },
+    "period": {
+      "type": "object",
+      "required": ["since", "until"],
+      "properties": {
+        "since": { "type": "string" },
+        "until": { "type": "string" },
+        "reference_note": { "type": "string" }
+      }
+    },
+    "repositories": {
+      "type": "object",
+      "required": ["total_accessible", "public_count", "private_count", "original_non_fork", "forks_excluded", "empty_excluded"],
+      "properties": {
+        "total_accessible": { "type": "integer", "minimum": 0 },
+        "public_count": { "type": "integer", "minimum": 0 },
+        "private_count": { "type": "integer", "minimum": 0 },
+        "original_non_fork": { "type": "integer", "minimum": 0 },
+        "forks_excluded": { "type": "integer", "minimum": 0 },
+        "empty_excluded": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "commits": {
+      "type": "object",
+      "required": [
+        "total_unique_including_merges",
+        "total_unique_excluding_merges",
+        "merges",
+        "authored_by_owner",
+        "bots_and_automation",
+        "other_authors",
+        "ai_coauthored_explicit",
+        "active_utc_days"
+      ]
+    },
+    "pull_requests": {
+      "type": "object",
+      "required": ["opened_in_period", "merged_in_period"]
+    },
+    "yearly_breakdown": {
+      "type": "array"
+    },
+    "integrity": {
+      "type": "object",
+      "required": ["commit_sha_merkle_root", "anonymized_private_repos"]
+    }
+  }
+}

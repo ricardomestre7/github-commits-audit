@@ -1,0 +1,167 @@
+{
+  "schema_version": "1.0.0",
+  "username": "ricardomestre7",
+  "tier": "ATTESTED_HYBRID",
+  "generated_at": "2026-12-27T15:57:12.003Z",
+  "timezone": "UTC",
+  "period": {
+    "since": "2008-04-10T00:00:00Z",
+    "until": "2026-12-27T15:55:32.384Z",
+    "reference_note": "Since GitHub public launch (2008-04-10) with annual UTC breakdown"
+  },
+  "repositories": {
+    "total_accessible": 510,
+    "public_count": 2,
+    "private_count": 508,
+    "original_non_fork": 510,
+    "forks_excluded": 0,
+    "empty_excluded": 117
+  },
+  "commits": {
+    "total_unique_including_merges": 11395,
+    "total_unique_excluding_merges": 10522,
+    "merges": 873,
+    "authored_by_owner": 10274,
+    "bots_and_automation": 66,
+    "other_authors": 1055,
+    "ai_coauthored_explicit": 1510,
+    "ai_coauthored_breakdown": {
+      "Claude / Anthropic": 979,
+      "Cursor": 529,
+      "GitHub Copilot": 2
+    },
+    "active_utc_days": 401
+  },
+  "pull_requests": {
+    "opened_in_period": 1018,
+    "merged_in_period": 762
+  },
+  "yearly_breakdown": [
+    {
+      "year": "2020",
+      "unique_including_merges": 238,
+      "unique_excluding_merges": 147,
+      "authored_by_owner": 0
+    },
+    {
+      "year": "2021",
+      "unique_including_merges": 1,
+      "unique_excluding_merges": 1,
+      "authored_by_owner": 0
+    },
+    {
+      "year": "2022",
+      "unique_including_merges": 1,
+      "unique_excluding_merges": 0,
+      "authored_by_owner": 0
+    },
+    {
+      "year": "2025",
+      "unique_including_merges": 1591,
+      "unique_excluding_merges": 1569,
+      "authored_by_owner": 1543
+    },
+    {
+      "year": "2026",
+      "unique_including_merges": 9564,
+      "unique_excluding_merges": 8805,
+      "authored_by_owner": 8731
+    }
+  ],
+  "top_repositories": [
+    {
+      "repository": "private-repo-278",
+      "visibility": "private",
+      "unique_commits": 433,
+      "non_merge_commits": 428
+    },
+    {
+      "repository": "private-repo-049",
+      "visibility": "private",
+      "unique_commits": 410,
+      "non_merge_commits": 378
+    },
+    {
+      "repository": "private-repo-076",
+      "visibility": "private",
+      "unique_commits": 389,
+      "non_merge_commits": 344
+    },
+    {
+      "repository": "private-repo-029",
+      "visibility": "private",
+      "unique_commits": 384,
+      "non_merge_commits": 369
+    },
+    {
+      "repository": "private-repo-236",
+      "visibility": "private",
+      "unique_commits": 376,
+      "non_merge_commits": 373
+    },
+    {
+      "repository": "private-repo-031",
+      "visibility": "private",
+      "unique_commits": 355,
+      "non_merge_commits": 345
+    },
+    {
+      "repository": "private-repo-046",
+      "visibility": "private",
+      "unique_commits": 318,
+      "non_merge_commits": 248
+    },
+    {
+      "repository": "private-repo-167",
+      "visibility": "private",
+      "unique_commits": 266,
+      "non_merge_commits": 262
+    },
+    {
+      "repository": "private-repo-023",
+      "visibility": "private",
+      "unique_commits": 248,
+      "non_merge_commits": 242
+    },
+    {
+      "repository": "private-repo-382",
+      "visibility": "private",
+      "unique_commits": 242,
+      "non_merge_commits": 150
+    },
+    {
+      "repository": "private-repo-273",
+      "visibility": "private",
+      "unique_commits": 236,
+      "non_merge_commits": 234
+    },
+    {
+      "repository": "private-repo-174",
+      "visibility": "private",
+      "unique_commits": 219,
+      "non_merge_commits": 216
+    },
+    {
+      "repository": "private-repo-237",
+      "visibility": "private",
+      "unique_commits": 205,
+      "non_merge_commits": 203
+    },
+    {
+      "repository": "private-repo-039",
+      "visibility": "private",
+      "unique_commits": 184,
+      "non_merge_commits": 143
+    },
+    {
+      "repository": "private-repo-257",
+      "visibility": "private",
+      "unique_commits": 156,
+      "non_merge_commits": 155
+    }
+  ],
+  "integrity": {
+    "commit_sha_merkle_root": "7a61eb53b432121e015679f276f9ea75a3c5167aac48df4f985d77865313ee24",
+    "anonymized_private_repos": true
+  }
+}

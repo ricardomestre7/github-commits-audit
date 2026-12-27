@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0.0",
+  "username": "seu-usuario-github",
+  "tier": "VERIFIED_PUBLIC",
+  "generated_at": "2026-12-31T23:59:59Z",
+  "timezone": "UTC",
+  "period": {
+    "since": "2008-04-10T00:00:00Z",
+    "until": "2026-12-31T23:59:59Z",
+    "reference_note": "Since GitHub public launch (2008-04-10) with annual UTC breakdown"
+  },
+  "repositories": {
+    "total_accessible": 0,
+    "public_count": 0,
+    "private_count": 0,
+    "original_non_fork": 0,
+    "forks_excluded": 0,
+    "empty_excluded": 0
+  },
+  "commits": {
+    "total_unique_including_merges": 0,
+    "total_unique_excluding_merges": 0,
+    "merges": 0,
+    "authored_by_owner": 0,
+    "bots_and_automation": 0,
+    "other_authors": 0,
+    "ai_coauthored_explicit": 0,
+    "ai_coauthored_breakdown": {},
+    "active_utc_days": 0
+  },
+  "pull_requests": {
+    "opened_in_period": 0,
+    "merged_in_period": 0
+  },
+  "yearly_breakdown": [],
+  "top_repositories": [],
+  "integrity": {
+    "commit_sha_merkle_root": "",
+    "anonymized_private_repos": true
+  }
+}

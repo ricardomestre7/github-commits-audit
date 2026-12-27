@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Open GitHub Commits Audit Registry (Since 2008-04-10)</title>
+    <style>
+      :root {
+        --bg: #0d1117;
+        --panel: #161b22;
+        --border: #30363d;
+        --text: #e6edf3;
+        --muted: #8b949e;
+        --accent: #58a6ff;
+        --green: #3fb950;
+        --purple: #bc8cff;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.5;
+      }
+      .wrap {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 32px 20px 64px;
+      }
+      h1 {
+        margin: 0 0 8px;
+        font-size: 1.85rem;
+      }
+      .sub {
+        color: var(--muted);
+        margin: 0 0 24px;
+      }
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .card {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 16px;
+      }
+      .card .label {
+        font-size: 0.78rem;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+      .card .val {
+        font-size: 1.6rem;
+        font-weight: 700;
+        margin-top: 4px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        overflow: hidden;
+      }
+      th,
+      td {
+        padding: 12px 14px;
+        text-align: left;
+        border-bottom: 1px solid var(--border);
+        font-size: 0.9rem;
+      }
+      th {
+        color: var(--muted);
+        font-weight: 600;
+        background: rgba(255, 255, 255, 0.02);
+      }
+      .badge {
+        display: inline-block;
+        padding: 2px 8px;
+        border-radius: 999px;
+        font-size: 0.74rem;
+        font-weight: 600;
+      }
+      .badge-hybrid {
+        background: rgba(188, 140, 255, 0.15);
+        color: var(--purple);
+        border: 1px solid rgba(188, 140, 255, 0.35);
+      }
+      .badge-public {
+        background: rgba(63, 185, 80, 0.15);
+        color: var(--green);
+        border: 1px solid rgba(63, 185, 80, 0.35);
+      }
+      code {
+        background: rgba(255, 255, 255, 0.08);
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-size: 0.82rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <h1>Open GitHub Commits Audit Registry</h1>
+      <p class="sub">
+        Reproducible engineering throughput audit since GitHub's public launch (<code>2008-04-10</code>) — deduplicated SHAs, default branches, zero forks, transparent AI co-authorship.
+      </p>
+
+      <div class="cards" id="summary-cards"></div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Developer</th>
+            <th>Tier</th>
+            <th>Non-Merge Commits</th>
+            <th>Authored</th>
+            <th>AI Co-Authored</th>
+            <th>PRs Merged</th>
+            <th>Active Days</th>
+            <th>Merkle Root</th>
+          </tr>
+        </thead>
+        <tbody id="registry-body"></tbody>
+      </table>
+    </div>
+
+    <script>
+      fetch('./registry.json')
+        .then((r) => r.json())
+        .then((data) => {
+          const subs = data.submissions || [];
+          const lead = subs[0];
+          const cards = document.getElementById('summary-cards');
+          if (lead) {
+            const metrics = [
+              ['Submissions', subs.length],
+              ['#001 Non-Merge Commits', lead.commits.total_unique_excluding_merges.toLocaleString('en-US')],
+              ['#001 PRs Merged', lead.pull_requests.merged_in_period.toLocaleString('en-US')],
+              ['#001 Active UTC Days', lead.commits.active_utc_days.toLocaleString('en-US')],
+            ];
+            cards.innerHTML = metrics
+              .map(([l, v]) => `<div class="card"><div class="label">${l}</div><div class="val">${v}</div></div>`)
+              .join('');
+          }
+
+          const tbody = document.getElementById('registry-body');
+          tbody.innerHTML = subs
+            .map((s) => {
+              const badgeCls = s.tier === 'VERIFIED_PUBLIC' ? 'badge-public' : 'badge-hybrid';
+              const merkle = (s.integrity?.commit_sha_merkle_root || '').slice(0, 12);
+              return `
+                <tr>
+                  <td><code>${s.id.split('-')[0]}</code></td>
+                  <td><a href="https://github.com/${s.username}" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:none;font-weight:600">@${s.username}</a></td>
+                  <td><span class="badge ${badgeCls}">${s.tier}</span></td>
+                  <td><strong>${s.commits.total_unique_excluding_merges.toLocaleString('en-US')}</strong></td>
+                  <td>${s.commits.authored_by_owner.toLocaleString('en-US')}</td>
+                  <td>${s.commits.ai_coauthored_explicit.toLocaleString('en-US')}</td>
+                  <td>${s.pull_requests.merged_in_period.toLocaleString('en-US')}</td>
+                  <td>${s.commits.active_utc_days}</td>
+                  <td><code>${merkle}…</code></td>
+                </tr>
+              `;
+            })
+            .join('');
+        });
+    </script>
+  </body>
+</html>
