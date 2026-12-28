@@ -20,9 +20,20 @@ export function validateSubmissions(submissionsDir = path.resolve('submissions')
 
   let errors = 0;
   const seenUsers = new Map();
+  const seenNumbers = new Map();
   const validated = [];
 
   for (const entry of entries) {
+    const numMatch = entry.name.match(/^(\d{3})-/);
+    if (numMatch) {
+      const num = numMatch[1];
+      if (seenNumbers.has(num)) {
+        console.error(`[FAIL] ${entry.name}: duplicate submission number #${num} (already in ${seenNumbers.get(num)})`);
+        errors++;
+      } else {
+        seenNumbers.set(num, entry.name);
+      }
+    }
     const dir = path.join(submissionsDir, entry.name);
     const manifestPath = path.join(dir, 'manifest.json');
     const shaPath = path.join(dir, 'SHA256SUMS.txt');

@@ -2,7 +2,13 @@ name: Auto-Audit & Certificate from Issue
 
 on:
   issues:
-    types: [opened, labeled]
+    types: [opened, labeled, reopened]
+  workflow_dispatch:
+    inputs:
+      issue_number:
+        description: 'Recover a specific audit-submission Issue number'
+        required: true
+        type: number
 
 concurrency:
   group: auto-audit-registry
@@ -15,7 +21,7 @@ permissions:
 
 jobs:
   auto-audit:
-    if: contains(github.event.issue.labels.*.name, 'audit-submission')
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.issue.labels.*.name, 'audit-submission')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -24,12 +30,26 @@ jobs:
         with:
           node-version: '22'
 
-      - name: Determine target username and submission slot (idempotent)
+      - name: Load Issue metadata and reserve unique slot across open PRs/branches
         id: meta
         env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          EVENT_NAME: ${{ github.event_name }}
           ISSUE_BODY: ${{ github.event.issue.body }}
           ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
-        run: node scripts/resolve_submission.mjs
+          ISSUE_NUM: ${{ github.event.issue.number || inputs.issue_number }}
+        run: |
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            ISSUE_AUTHOR=$(gh issue view "$ISSUE_NUM" --json author --jq '.author.login')
+            ISSUE_BODY=$(gh issue view "$ISSUE_NUM" --json body --jq '.body')
+            export ISSUE_AUTHOR ISSUE_BODY
+          fi
+          OPEN_PRS=$(gh pr list --state open --json headRefName --jq '.[].headRefName')
+          REMOTE_BRANCHES=$(git ls-remote --heads origin 'refs/heads/submission/*' | awk '{print $2}')
+          RESERVED_BRANCHES=$(printf "%s\n%s\n" "$OPEN_PRS" "$REMOTE_BRANCHES")
+          export RESERVED_BRANCHES
+          echo "issue_num=$ISSUE_NUM" >> "$GITHUB_OUTPUT"
+          node scripts/resolve_submission.mjs
 
       - name: Run public audit for target user
         env:
@@ -44,7 +64,7 @@ jobs:
           node scripts/generate_certificate.mjs
           node scripts/build_registry.mjs
 
-      - name: Create or update Pull Request with manifest and certificate
+      - name: Create or update Pull Request without overwriting third-party branches
         id: pr
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -57,7 +77,7 @@ jobs:
           if git diff --cached --quiet; then
             echo "No changes to commit."
           else
-            git commit -m "feat(registry): upsert submission ${{ steps.meta.outputs.submission_id }}"
+            git commit -m "feat(registry): submit ${{ steps.meta.outputs.submission_id }}"
           fi
           git push --force-with-lease origin "$BRANCH"
           EXISTING_PR=$(gh pr list --head "$BRANCH" --state open --json url --jq '.[0].url')
@@ -68,7 +88,7 @@ jobs:
               --base main \
               --head "$BRANCH" \
               --title "Registry Submission: ${{ steps.meta.outputs.submission_id }}" \
-              --body "Automated public audit & certificate for @${{ steps.meta.outputs.target_user }} (requested in #${{ github.event.issue.number }}).")
+              --body "Automated public audit & certificate for @${{ steps.meta.outputs.target_user }} (requested in #${{ steps.meta.outputs.issue_num }}).")
           fi
           echo "pr_url=$PR_URL" >> "$GITHUB_OUTPUT"
 
@@ -76,7 +96,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh issue comment "${{ github.event.issue.number }}" --body "Automated audit completed for **@${{ steps.meta.outputs.target_user }}**!
+          gh issue comment "${{ steps.meta.outputs.issue_num }}" --body "Automated audit completed for **@${{ steps.meta.outputs.target_user }}**!
           - Pull Request: ${{ steps.pr.outputs.pr_url }}
           - Submission ID: \`${{ steps.meta.outputs.submission_id }}\`
           - Certificate generated: \`${{ steps.meta.outputs.out_dir }}/certificate.svg\`"

@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -244,14 +245,16 @@ test('2. Full synthetic Issue -> audit -> manifest -> SVG/JSON certificate -> re
     assert.equal(val.errors, 0);
     assert.equal(val.validated.length, 2);
 
-    // Re-execution for same user must reuse 002-synthetic-dev, never create 003-synthetic-dev
-    const replaySlot = resolveSubmissionTarget({
-      issueBody: '### GitHub Username\n\nsynthetic-dev\n',
-      issueAuthor: 'other-requester',
-      submissionsDir: path.join(tmpDir, 'submissions'),
-    });
-    assert.equal(replaySlot.submissionId, '002-synthetic-dev');
-    assert.equal(replaySlot.isUpdate, true);
+    // Once 002-synthetic-dev is published in submissions/, re-execution must NOT overwrite it
+    assert.throws(
+      () =>
+        resolveSubmissionTarget({
+          issueBody: '### GitHub Username\n\nsynthetic-dev\n',
+          issueAuthor: 'synthetic-dev',
+          submissionsDir: path.join(tmpDir, 'submissions'),
+        }),
+      /PUBLISHED_SUBMISSION_PROTECTED/,
+    );
   } finally {
     server.close();
     fs.rmSync(tmpDir, { recursive: true, force: true });
@@ -300,6 +303,94 @@ test('4. validateSubmissions rejects duplicate username across different folders
     }
     const res = validateSubmissions(tmpDir);
     assert.ok(res.errors >= 1, 'Expected duplicate username error');
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
+test('5. SHA-256 of all #001 files remains identical after re-running certificate and registry scripts', async () => {
+  const files = [
+    path.join(ROOT, 'submissions', '001-ricardomestre7', 'manifest.json'),
+    path.join(ROOT, 'submissions', '001-ricardomestre7', 'summary.csv'),
+    path.join(ROOT, 'submissions', '001-ricardomestre7', 'SHA256SUMS.txt'),
+    path.join(ROOT, 'submissions', '001-ricardomestre7', 'certificate.svg'),
+    path.join(ROOT, 'submissions', '001-ricardomestre7', 'certificate.json'),
+    path.join(ROOT, 'docs', 'certificates', '001-ricardomestre7.svg'),
+  ];
+  const hashFile = (p) => crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex');
+  const before = Object.fromEntries(files.map((f) => [f, hashFile(f)]));
+
+  await execFileAsync('node', [path.join(ROOT, 'scripts', 'generate_certificate.mjs')], { cwd: ROOT });
+  await execFileAsync('node', [path.join(ROOT, 'scripts', 'build_registry.mjs')], { cwd: ROOT });
+  const val = validateSubmissions(path.join(ROOT, 'submissions'));
+  assert.equal(val.errors, 0);
+
+  for (const f of files) {
+    assert.equal(hashFile(f), before[f], `SHA-256 changed for ${f}`);
+  }
+});
+
+test('6. Rejects third-party Issue submissions and protects already-published #001', () => {
+  assert.throws(
+    () =>
+      resolveSubmissionTarget({
+        issueBody: '### GitHub Username\n\n@victim-user\n',
+        issueAuthor: 'intruder-user',
+        submissionsDir: path.join(ROOT, 'submissions'),
+      }),
+    /REJECTED_THIRD_PARTY_SUBMISSION/,
+  );
+
+  assert.throws(
+    () =>
+      resolveSubmissionTarget({
+        issueBody: '### GitHub Username\n\nricardomestre7\n',
+        issueAuthor: 'ricardomestre7',
+        submissionsDir: path.join(ROOT, 'submissions'),
+      }),
+    /PUBLISHED_SUBMISSION_PROTECTED/,
+  );
+});
+
+test('7. Three simultaneous Issues reserve unique non-colliding slots across open PRs and re-execution', () => {
+  const reserved = [];
+  const slots = [];
+  for (const user of ['dev-one', 'dev-two', 'dev-three']) {
+    const slot = resolveSubmissionTarget({
+      issueBody: `### GitHub Username\n\n@${user}\n`,
+      issueAuthor: user,
+      submissionsDir: path.join(ROOT, 'submissions'),
+      reservedBranches: reserved,
+    });
+    slots.push(slot.submissionId);
+    reserved.push(`submission/${slot.submissionId}`);
+  }
+  assert.deepEqual(slots, ['002-dev-one', '003-dev-two', '004-dev-three']);
+
+  // Re-execution for dev-two while PR is still open reuses 003-dev-two
+  const reexec = resolveSubmissionTarget({
+    issueBody: '### GitHub Username\n\ndev-two\n',
+    issueAuthor: 'dev-two',
+    submissionsDir: path.join(ROOT, 'submissions'),
+    reservedBranches: reserved,
+  });
+  assert.equal(reexec.submissionId, '003-dev-two');
+  assert.equal(reexec.isUpdate, true);
+});
+
+test('8. validateSubmissions rejects duplicate submission number prefix', () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'ghca-num-'));
+  try {
+    const d1 = path.join(tmpDir, '001-ricardomestre7');
+    const d2 = path.join(tmpDir, '001-other-user');
+    fs.mkdirSync(d1, { recursive: true });
+    fs.mkdirSync(d2, { recursive: true });
+    fs.copyFileSync(path.join(ROOT, 'submissions', '001-ricardomestre7', 'manifest.json'), path.join(d1, 'manifest.json'));
+    const m2 = JSON.parse(fs.readFileSync(path.join(d1, 'manifest.json'), 'utf8'));
+    m2.username = 'other-user';
+    fs.writeFileSync(path.join(d2, 'manifest.json'), JSON.stringify(m2, null, 2));
+    const res = validateSubmissions(tmpDir);
+    assert.ok(res.errors >= 1, 'Expected duplicate submission number error');
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }
