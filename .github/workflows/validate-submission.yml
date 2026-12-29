@@ -16,8 +16,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Validate submission manifests, certificates, and SHA-256 checksums
+      - name: Validate submission manifests, certificates, SHA-256 checksums, and test suite
         run: |
           node scripts/validate_manifest.mjs
           node scripts/generate_certificate.mjs
           node scripts/build_registry.mjs
+          node --test tests/audit.test.mjs

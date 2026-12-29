@@ -41,8 +41,9 @@ async function resolveToken() {
 }
 
 async function graphql(token, query, variables = {}, retries = 3) {
+  const endpoint = process.env.GITHUB_GRAPHQL_URL || 'https://api.github.com/graphql';
   for (let attempt = 0; attempt <= retries; attempt++) {
-    const res = await fetch('https://api.github.com/graphql', {
+    const res = await fetch(endpoint, {
       method: 'POST',
       headers: {
         Authorization: `Bearer ${token}`,
@@ -253,8 +254,20 @@ async function main() {
   let totalPrsMerged = 0;
   let privateIndex = 0;
 
+  const perRepoResults = new Map();
   await runPool(activeRepos, 6, async (repo) => {
-    const { commits, prsOpened, prsMerged } = await fetchRepoCommitsAndPrs(token, repo, args.since, args.until);
+    const result = await fetchRepoCommitsAndPrs(token, repo, args.since, args.until);
+    perRepoResults.set(repo.nameWithOwner, result);
+  });
+
+  // Aggregate in deterministic order so concurrent fetches yield identical results
+  const orderedRepos = [...activeRepos].sort((a, b) => a.nameWithOwner.localeCompare(b.nameWithOwner));
+  for (const repo of orderedRepos) {
+    const { commits, prsOpened, prsMerged } = perRepoResults.get(repo.nameWithOwner) || {
+      commits: [],
+      prsOpened: 0,
+      prsMerged: 0,
+    };
     totalPrsOpened += prsOpened;
     totalPrsMerged += prsMerged;
 
@@ -280,7 +293,7 @@ async function main() {
         non_merge_commits: repoNonMerge,
       });
     }
-  });
+  }
 
   let merges = 0;
   let authoredByOwner = 0;

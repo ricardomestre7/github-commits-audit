@@ -30,10 +30,19 @@ const entries = fs
   .filter((d) => d.isDirectory() && d.name !== 'TEMPLATE')
   .sort((a, b) => a.name.localeCompare(b.name));
 
+const forceRegen = process.argv.includes('--force');
+
 for (const entry of entries) {
   const dir = path.join(submissionsDir, entry.name);
   const manifestPath = path.join(dir, 'manifest.json');
   if (!fs.existsSync(manifestPath)) continue;
+
+  const certSvgPath = path.join(dir, 'certificate.svg');
+  const certJsonPath = path.join(dir, 'certificate.json');
+  if (!forceRegen && fs.existsSync(certSvgPath) && fs.existsSync(certJsonPath)) {
+    console.log(`[CERT] Preserved existing ${entry.name}/certificate.svg`);
+    continue;
+  }
 
   const data = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
   const num = entry.name.split('-')[0] || '001';
@@ -191,7 +200,7 @@ for (const entry of entries) {
     sha256_fingerprint: fingerprint,
   };
 
-  fs.writeFileSync(path.join(dir, 'certificate.svg'), svg, 'utf8');
-  fs.writeFileSync(path.join(dir, 'certificate.json'), JSON.stringify(certJson, null, 2) + '\n', 'utf8');
+  fs.writeFileSync(certSvgPath, svg, 'utf8');
+  fs.writeFileSync(certJsonPath, JSON.stringify(certJson, null, 2) + '\n', 'utf8');
   console.log(`[CERT] Generated ${entry.name}/certificate.svg (${certId})`);
 }

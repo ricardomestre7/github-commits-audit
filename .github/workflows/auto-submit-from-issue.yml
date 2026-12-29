@@ -2,7 +2,17 @@ name: Auto-Audit & Certificate from Issue
 
 on:
   issues:
-    types: [opened, labeled]
+    types: [opened, labeled, reopened]
+  workflow_dispatch:
+    inputs:
+      issue_number:
+        description: 'Recover a specific audit-submission Issue number'
+        required: true
+        type: number
+
+concurrency:
+  group: auto-audit-registry
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -11,7 +21,7 @@ permissions:
 
 jobs:
   auto-audit:
-    if: contains(github.event.issue.labels.*.name, 'audit-submission')
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.issue.labels.*.name, 'audit-submission')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -20,28 +30,26 @@ jobs:
         with:
           node-version: '22'
 
-      - name: Determine target username and next submission number
+      - name: Load Issue metadata and reserve unique slot across open PRs/branches
         id: meta
         env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          EVENT_NAME: ${{ github.event_name }}
           ISSUE_BODY: ${{ github.event.issue.body }}
           ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
+          ISSUE_NUM: ${{ github.event.issue.number || inputs.issue_number }}
         run: |
-          node -e '
-            const fs = require("node:fs");
-            const body = process.env.ISSUE_BODY || "";
-            const m = body.match(/GitHub Username[\r\n]+([^\r\n]+)/i);
-            let user = (m ? m[1] : "").trim().replace(/^@/, "");
-            if (!user || user === "_No response_") user = process.env.ISSUE_AUTHOR;
-            if (!/^[a-zA-Z0-9-]+$/.test(user)) {
-              console.error("Invalid GitHub username:", user);
-              process.exit(1);
-            }
-            const dirs = fs.readdirSync("submissions").filter(d => /^\d{3}-/.test(d));
-            const maxNum = dirs.reduce((acc, d) => Math.max(acc, parseInt(d.slice(0, 3), 10)), 0);
-            const nextNum = String(maxNum + 1).padStart(3, "0");
-            const outDir = `submissions/${nextNum}-${user}`;
-            fs.appendFileSync(process.env.GITHUB_OUTPUT, `target_user=${user}\nsubmission_id=${nextNum}-${user}\nout_dir=${outDir}\n`);
-          '
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            ISSUE_AUTHOR=$(gh issue view "$ISSUE_NUM" --json author --jq '.author.login')
+            ISSUE_BODY=$(gh issue view "$ISSUE_NUM" --json body --jq '.body')
+            export ISSUE_AUTHOR ISSUE_BODY
+          fi
+          OPEN_PRS=$(gh pr list --state open --json headRefName --jq '.[].headRefName')
+          REMOTE_BRANCHES=$(git ls-remote --heads origin 'refs/heads/submission/*' | awk '{print $2}')
+          RESERVED_BRANCHES=$(printf "%s\n%s\n" "$OPEN_PRS" "$REMOTE_BRANCHES")
+          export RESERVED_BRANCHES
+          echo "issue_num=$ISSUE_NUM" >> "$GITHUB_OUTPUT"
+          node scripts/resolve_submission.mjs
 
       - name: Run public audit for target user
         env:
@@ -56,7 +64,7 @@ jobs:
           node scripts/generate_certificate.mjs
           node scripts/build_registry.mjs
 
-      - name: Create Pull Request with manifest and certificate
+      - name: Create or update Pull Request without overwriting third-party branches
         id: pr
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -64,22 +72,31 @@ jobs:
           BRANCH="submission/${{ steps.meta.outputs.submission_id }}"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git checkout -b "$BRANCH"
+          git checkout -B "$BRANCH"
           git add "${{ steps.meta.outputs.out_dir }}" docs/
-          git commit -m "feat(registry): add submission ${{ steps.meta.outputs.submission_id }}"
-          git push origin "$BRANCH"
-          PR_URL=$(gh pr create \
-            --base main \
-            --head "$BRANCH" \
-            --title "Registry Submission: ${{ steps.meta.outputs.submission_id }}" \
-            --body "Automated public audit & certificate for @${{ steps.meta.outputs.target_user }} (requested in #${{ github.event.issue.number }}).")
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "feat(registry): submit ${{ steps.meta.outputs.submission_id }}"
+          fi
+          git push --force-with-lease origin "$BRANCH"
+          EXISTING_PR=$(gh pr list --head "$BRANCH" --state open --json url --jq '.[0].url')
+          if [ -n "$EXISTING_PR" ]; then
+            PR_URL="$EXISTING_PR"
+          else
+            PR_URL=$(gh pr create \
+              --base main \
+              --head "$BRANCH" \
+              --title "Registry Submission: ${{ steps.meta.outputs.submission_id }}" \
+              --body "Automated public audit & certificate for @${{ steps.meta.outputs.target_user }} (requested in #${{ steps.meta.outputs.issue_num }}).")
+          fi
           echo "pr_url=$PR_URL" >> "$GITHUB_OUTPUT"
 
       - name: Comment on Issue with PR and Certificate link
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh issue comment "${{ github.event.issue.number }}" --body "Automated audit completed for **@${{ steps.meta.outputs.target_user }}**!
+          gh issue comment "${{ steps.meta.outputs.issue_num }}" --body "Automated audit completed for **@${{ steps.meta.outputs.target_user }}**!
           - Pull Request: ${{ steps.pr.outputs.pr_url }}
           - Submission ID: \`${{ steps.meta.outputs.submission_id }}\`
           - Certificate generated: \`${{ steps.meta.outputs.out_dir }}/certificate.svg\`"
