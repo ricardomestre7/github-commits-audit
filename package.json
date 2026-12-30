@@ -1,0 +1,13 @@
+{
+  "name": "github-commits-audit",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Open, reproducible GitHub commits audit registry (zero-dependency Node scripts)",
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test tests/audit.test.mjs",
+    "validate": "node scripts/validate_manifest.mjs"
+  }
+}

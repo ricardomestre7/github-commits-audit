@@ -12,9 +12,11 @@
 
 ---
 
-## Registry Leaderboard / Tabela Oficial
+## Registry / Registo de Submissões
 
-| # | Developer | Tier | Non-Merge Commits | Total Unique (w/ Merges) | Authored | AI Co-Authored | PRs Merged | Active UTC Days | Merkle Root (SHA-256) |
+> **Estado atual / Current state:** este registo contém **uma única submissão**, a do próprio mantenedor, em tier `ATTESTED_HYBRID`. Não é um ranking oficial, não é uma auditoria externa e não é verificável por terceiros a partir dos dados publicados (repos privados anonimizados; a Merkle root sem a lista de folhas não permite recontagem). / This registry currently contains **a single submission**, by the maintainer, in the `ATTESTED_HYBRID` tier. It is not an official leaderboard, not an external audit, and not third-party verifiable from the published data.
+
+| # | Developer | Tier | Non-Merge Commits | Total Unique (w/ Merges) | Authored (incl. merges) | AI Co-Authored | PRs Merged | Active UTC Days | Merkle Root (SHA-256) |
 | :---: | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
 | **001** | [`@ricardomestre7`](https://github.com/ricardomestre7) | `ATTESTED_HYBRID` | **10,522** | 11,395 | 10,274 | 1,510 | 762 | 401 | [`7a61eb53b432…`](submissions/001-ricardomestre7/manifest.json) |
 
@@ -26,8 +28,8 @@
 - **Commits (default branch, deduplicated by SHA):**
   - **11,395** total unique commits (`873` merges)
   - **10,522** unique **non-merge** commits
-  - **10,274** authored directly by `@ricardomestre7`
-  - **66** bots/automation · **1,055** other authors
+  - **10,274** authored directly by `@ricardomestre7` (**including merges**)
+  - **66** bots/automation · **1,055** other authors (also including merges; 10,274 + 66 + 1,055 = 11,395 total, **not** the 10,522 non-merge figure — authored non-merge is not published in this baseline)
   - **1,510** explicit `Co-authored-by:` AI trailers (`Claude / Anthropic`: 979 · `Cursor`: 529 · `GitHub Copilot`: 2)
 - **Pull Requests:** **1,018** opened · **762** merged
 - **Active UTC Days (`>= 1` non-merge commit):** **401**
