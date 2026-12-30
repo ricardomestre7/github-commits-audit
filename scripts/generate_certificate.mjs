@@ -79,7 +79,7 @@ for (const entry of entries) {
   const untilDate = (data.period?.until || data.generated_at || '').slice(0, 10);
   const endYear = untilDate.slice(0, 4) || '2026';
 
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-label="Certificate ${escapeXml(certId)}">
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-label="Attestation card ${escapeXml(certId)}">
   <defs>
     <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#0b1322"/>
@@ -120,7 +120,7 @@ for (const entry of entries) {
 
   <!-- Header -->
   <text x="132" y="76" fill="#ffffff" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="27" font-weight="800" letter-spacing="0.5">OPEN GITHUB COMMITS AUDIT REGISTRY</text>
-  <text x="132" y="102" fill="#9fb0c8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" font-weight="600" letter-spacing="1.2">OFFICIAL VERIFICATION CERTIFICATE · RECORD #${escapeXml(num)}</text>
+  <text x="132" y="102" fill="#9fb0c8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" font-weight="600" letter-spacing="1.2">ATTESTATION CARD · RECORD #${escapeXml(num)}</text>
 
   <!-- Tier pill -->
   <rect x="862" y="54" width="280" height="34" rx="17" fill="${tierBg}" stroke="${tierColor}" stroke-width="1.5"/>
@@ -128,7 +128,7 @@ for (const entry of entries) {
 
   <!-- Issuer / Period / Rules metadata -->
   <text x="60" y="148" fill="#cbd5e1" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" font-weight="600">ISSUED TO: <tspan fill="#ffffff" font-size="16">@${escapeXml(data.username)}</tspan></text>
-  <text x="60" y="172" fill="#9fb0c8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.5" font-weight="600">CERTIFICATE ID: <tspan fill="#e6edf3">${escapeXml(certId)}</tspan></text>
+  <text x="60" y="172" fill="#9fb0c8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.5" font-weight="600">ATTESTATION ID: <tspan fill="#e6edf3">${escapeXml(certId)}</tspan></text>
   <text x="60" y="195" fill="#9fb0c8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.5" font-weight="600">AUDITED PERIOD: <tspan fill="#e6edf3">${escapeXml(sinceDate)} TO ${escapeXml(untilDate)} (UTC)</tspan></text>
   <text x="60" y="218" fill="#9fb0c8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.5" font-weight="600">RULES ENFORCED: <tspan fill="#e6edf3">0 FORKS · DEDUPLICATED SHA · DEFAULT BRANCH ONLY</tspan></text>
 
